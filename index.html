@@ -196,6 +196,139 @@
 
         footer { padding: 40px; text-align: center; border-top: 1px solid #222; }
         footer img { height: 30px; vertical-align: middle; margin-left: 10px; }
+
+        /*BOTÕES DO MENU DE NAVEGAÇÃO*/
+        .top-actions {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 16px;
+            width: 100%;
+            max-width: 1080px;
+            margin-top: 32px;
+            margin-bottom: 12px;
+        }
+
+        .nav-btn {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            text-decoration: none;
+            text-align: left;
+            min-height: 76px;
+            padding: 16px 18px;
+            border-radius: 14px;
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(184, 134, 11, 0.35);
+            color: #e0c097;
+            backdrop-filter: blur(8px);
+            transition: transform 0.25s ease, background 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        .nav-btn:hover,
+        .nav-btn:focus-visible {
+            transform: translateY(-4px);
+            background: rgba(184, 134, 11, 0.12);
+            border-color: #d4a42a;
+            box-shadow: 0 10px 24px rgba(0, 0, 0, 0.45), 0 0 16px rgba(184, 134, 11, 0.16);
+            outline: none;
+        }
+
+        .nav-btn:active {
+            transform: translateY(-1px) scale(0.99);
+        }
+
+        .nav-btn-icon {
+            flex-shrink: 0;
+            width: 38px;
+            height: 38px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.1rem;
+            color: #f3e5ab;
+            background: rgba(184, 134, 11, 0.14);
+            border: 1px solid rgba(243, 229, 171, 0.25);
+        }
+
+        .nav-btn-content {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+            flex: 1;
+            min-width: 0;
+        }
+
+        .nav-btn-title {
+            font-family: 'Cinzel', serif;
+            font-size: 0.92rem;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            color: #f3e5ab;
+            line-height: 1.25;
+        }
+
+        .nav-btn-desc {
+            font-family: 'Raleway', sans-serif;
+            font-size: 0.82rem;
+            line-height: 1.35;
+            color: #c7c7c7;
+        }
+
+        .nav-btn-arrow {
+            flex-shrink: 0;
+            font-size: 1.1rem;
+            color: #b8860b;
+            transition: transform 0.25s ease, color 0.25s ease;
+        }
+
+        .nav-btn:hover .nav-btn-arrow,
+        .nav-btn:focus-visible .nav-btn-arrow {
+            transform: translateX(4px);
+            color: #f3e5ab;
+        }
+
+        /* Destaque sutil para o Acesso Restrito */
+        .nav-btn--restricted {
+            background: rgba(140, 29, 64, 0.08);
+            border-color: rgba(184, 134, 11, 0.28);
+        }
+
+        .nav-btn--restricted .nav-btn-icon {
+            background: rgba(140, 29, 64, 0.22);
+            border-color: rgba(224, 192, 151, 0.25);
+        }
+
+        /* Tablet e Mobile */
+        @media (max-width: 900px) {
+        .top-actions {
+            grid-template-columns: 1fr;
+            max-width: 520px;
+            gap: 12px;
+            margin-top: 24px;
+        }
+    }   
+
+        @media (max-width: 480px) {
+        .nav-btn {
+            padding: 14px 16px;
+            min-height: 68px;
+            gap: 12px;
+        }
+
+        .nav-btn-title {
+            font-size: 0.85rem;
+            letter-spacing: 0.6px;
+        }
+
+        .nav-btn-desc {
+            font-size: 0.8rem;
+        }
+    }
+
+
+
     </style>
 </head>
 <body>
@@ -205,6 +338,39 @@
 <header>
     <h1 class="hero-title">Coleção Numismática Zanoni</h1>
     <p class="hero-subtitle">Preservando a história através dos séculos do Brasil Colonial até o período Republicano. Uma curadoria privada da numismática brasileira.</p>
+    
+    <nav class="top-actions" aria-label="Navegação principal da exposição">
+    <a href="consulta.html" class="nav-btn">
+        <span class="nav-btn-icon" aria-hidden="true">◈</span>
+        <span class="nav-btn-content">
+            <strong class="nav-btn-title">Relações Descritivas</strong>
+            <span class="nav-btn-desc">Consulte os exemplares da Coleção Numismática Zanoni</span>
+        </span>
+        <span class="nav-btn-arrow" aria-hidden="true">→</span>
+    </a>
+
+    <a href="biblioteca.html" class="nav-btn">
+        <span class="nav-btn-icon" aria-hidden="true">✦</span>
+        <span class="nav-btn-content">
+            <strong class="nav-btn-title">Biblioteca Numismática</strong>
+            <span class="nav-btn-desc">Acesso 100% on-line e gratuito ao acervo de estudos</span>
+        </span>
+        <span class="nav-btn-arrow" aria-hidden="true">→</span>
+    </a>
+
+    <a href="login.html" class="nav-btn nav-btn--restricted">
+        <span class="nav-btn-icon" aria-hidden="true">❖</span>
+        <span class="nav-btn-content">
+            <strong class="nav-btn-title">Acesso Restrito</strong>
+            <span class="nav-btn-desc">Área reservada para administração e curadoria</span>
+        </span>
+        <span class="nav-btn-arrow" aria-hidden="true">→</span>
+    </a>
+</nav>
+
+<div class="scroll-indicator">▼ Desça abaixo para explorar de forma interativa alguns exemplares da coleção.</div>
+
+    
     <br>
     <div class="scroll-indicator">▼ Desça abaixo para explorar de forma interativa alguns exemplares da coleção.</div>
 </header>
@@ -11379,24 +11545,7 @@ Embora na época fossem vistas como estragos na moeda, hoje essas peças são ra
     </div>
 </div>
 
-    <a href="consulta.html" class="scroll-link">
-    <div class="scroll-indicator">
-      Clique aqui para ter acesso as relações descritivas dos exemplares da Coleção Numismática Zanoni.
-    </div>
-    </a>
-
-    <a href="biblioteca.html" class="scroll-link">
-    <div class="scroll-indicator">
-      Clique aqui para ter acesso a nossa bilbioteca numismática 100 % on-line e gratuita.
-    </div>
-    </a>
-
-    <a href="login.html" class="scroll-link">
-    <div class="scroll-indicator">
-      Clique aqui para acessar o acesso restrito.
-    </div>
-    </a>
-
+    
    <footer style="background-color: #f0f0f0; color: #333; padding: 20px; text-align: center; margin-top: auto; font-family: Arial, sans-serif;">
     <p style="margin: 0 0 10px 0;">&copy; 2026 Organizadores da Exposição Numismática Zanoni. Todos os direitos reservados.</p>
     
