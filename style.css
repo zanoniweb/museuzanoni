@@ -2,6 +2,7 @@ body {
   font-family: Arial, sans-serif;
   text-align: center;
   margin: 20px;
+  touch-action: manipulation;
 }
 
 h1 {
@@ -11,6 +12,7 @@ h1 {
 input, button {
   padding: 8px;
   margin: 10px;
+  touch-action: manipulation;
 }
 
 table {
@@ -40,8 +42,9 @@ th {
   box-shadow: -2px 0 10px rgba(0, 0, 0, 0.3);
   padding: 20px;
   transition: right 0.3s ease-in-out;
-  overflow-y: auto; /* Adiciona barra de rolagem vertical */
-  overflow-x: hidden; /* Evita rolagem horizontal */
+  overflow-y: auto;
+  overflow-x: hidden;
+  z-index: 950;
 }
 
 .manual h2 {
@@ -58,5 +61,51 @@ th {
 }
 
 .manual.ativo {
-  right: 0; /* Aparece na tela */ 
-} /* Final do código do botão de orientação */
+  right: 0; /* Aparece na tela */
+}
+/* Final do código do botão de orientação */
+
+/* INICIO CÓDIGO PARA TÍTULOS DE REIS E IMPERADORES DO BRASIL COLONIAL ATÉ O PERÍODO IMPERIAL */
+.titulo-gatilho {
+  color: #8c1d40; /* Tom de vermelho real */
+  cursor: pointer;
+  transition: transform 0.2s, color 0.2s;
+  text-align: center;
+  padding: 10px;
+  border-radius: 8px;
+}
+
+.titulo-gatilho:hover {
+  color: #5c132a;
+  transform: scale(1.05);
+  background-color: #eaeaea;
+}
+
+.subtexto {
+  font-size: 0.9rem;
+  color: #666;
+  margin-top: -10px;
+}
+
+/* Estilos do Modal (Painel de Informações) */
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s ease;
+  z-index: 1000;
+}
+
+/* Quando o modal estiver ativo */
+.modal-overlay.ativo {
+  opacity: 1;
+  pointer-events: auto;
+}
